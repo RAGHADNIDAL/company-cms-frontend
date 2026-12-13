@@ -1,7 +1,10 @@
+import './Footer.css'
+
 function Footer() {
   return (
-    <footer>
-      bldr.space
+    <footer className="footer">
+      <span>Ebtikar AI, at bldr space, Amman</span>
+      <span>Training for the future of AI</span>
     </footer>
   )
 }
