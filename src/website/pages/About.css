@@ -1,0 +1,13 @@
+.about-text {
+  max-width: 720px;
+  font-size: 24px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.about-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fde2e2;
+  color: #a12626;
+}

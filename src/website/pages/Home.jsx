@@ -1,25 +1,44 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { apiRequest } from '../../api'
 import './Home.css'
 
-// Sample data: later this will come from FastAPI and PostgreSQL
-const content = {
-  heading: 'Learn the AI skills you will actually use at work',
-  intro: 'Hands-on AI training in Amman. Every program ends with a real project you can show.',
+// Shown until the real content arrives, or if the backend is not reachable
+const DEFAULT_CONTENT = {
+  home_heading: 'Learn the AI skills you will actually use at work',
+  home_intro: 'Hands-on AI training in Amman. Every program ends with a real project you can show.',
 }
 
-const featuredServices = [
-  { id: 1, title: '[COURSE 1]', description: '[Short description]', color: '#FFF3B0', tilt: '-1.5deg' },
-  { id: 2, title: '[COURSE 2]', description: '[Short description]', color: '#D8F1E4', tilt: '1deg' },
-  { id: 3, title: '[COURSE 3]', description: '[Short description]', color: '#FFE1DA', tilt: '-0.5deg' },
+const NOTE_STYLES = [
+  { color: '#FFF3B0', tilt: '-1.5deg' },
+  { color: '#D8F1E4', tilt: '1deg' },
+  { color: '#FFE1DA', tilt: '-0.5deg' },
 ]
+
 function Home() {
+  const [content, setContent] = useState(DEFAULT_CONTENT)
+  const [services, setServices] = useState([])
+
+  useEffect(() => {
+    apiRequest('/content')
+      .then((data) => setContent(data))
+      .catch(() => {})
+
+    apiRequest('/services')
+      .then((data) => setServices(data))
+      .catch(() => {})
+  }, [])
+
+  const featured = services.filter((service) => service.is_featured)
+  const shownServices = (featured.length > 0 ? featured : services).slice(0, 3)
+
   return (
-    <main className="home">
+    <div className="home">
       <section className="hero">
         <div className="hero-text">
           <p className="hero-small">hello, we teach by building.</p>
-          <h1>{content.heading}</h1>
-          <p className="hero-intro">{content.intro}</p>
+          <h1>{content.home_heading}</h1>
+          <p className="hero-intro">{content.home_intro}</p>
           <Link to="/services" className="btn btn-dark btn-big">see our services</Link>
         </div>
 
@@ -28,22 +47,27 @@ function Home() {
         </div>
       </section>
 
-      <section className="services">
-        <h2>What we teach</h2>
-        <div className="services-grid">
-          {featuredServices.map((service) => (
-            <div
-              key={service.id}
-              className="sticky-note"
-              style={{ background: service.color, transform: `rotate(${service.tilt})` }}
-            >
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </main>
+      {shownServices.length > 0 && (
+        <section className="services">
+          <h2>What we teach</h2>
+          <div className="services-grid">
+            {shownServices.map((service, index) => {
+              const style = NOTE_STYLES[index % NOTE_STYLES.length]
+              return (
+                <div
+                  key={service.id}
+                  className="sticky-note"
+                  style={{ background: style.color, transform: `rotate(${style.tilt})` }}
+                >
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+    </div>
   )
 }
 
