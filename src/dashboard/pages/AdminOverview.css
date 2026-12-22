@@ -1,0 +1,43 @@
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 24px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 20px;
+  border-radius: 6px 14px 4px 12px;
+  transition: transform 0.3s;
+}
+
+.overview-card:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.overview-card:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.overview-card:hover {
+  transform: rotate(0) scale(1.04);
+}
+
+.overview-number {
+  font-family: "Caveat Brush", cursive;
+  font-size: 52px;
+  line-height: 1;
+}
+
+.overview-label {
+  font-size: 22px;
+}
+
+.overview-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fde2e2;
+  color: #a12626;
+}
