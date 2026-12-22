@@ -1,0 +1,73 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 2px solid var(--ink);
+  border-radius: 14px 18px 12px 20px;
+  background: #fff;
+}
+
+.login-card h1 {
+  font-family: "Caveat Brush", cursive;
+  font-size: 40px;
+  margin: 0;
+}
+
+.login-hint {
+  margin: -8px 0 8px;
+  color: var(--muted);
+}
+
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.login-card input {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.login-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fde2e2;
+  color: #a12626;
+}
+
+.login-card button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-back {
+  text-align: center;
+  color: var(--muted);
+}

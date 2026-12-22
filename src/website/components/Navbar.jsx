@@ -14,7 +14,6 @@ function Navbar() {
 
       <div className="navbar-buttons">
         <Link to="/login" className="btn">log in</Link>
-        <Link to="/signup" className="btn btn-dark">sign up</Link>
       </div>
     </nav>
   )

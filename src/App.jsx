@@ -1,46 +1,46 @@
-import { Routes, Route } from 'react-router'
-import Home from './pages/Home'
-import About from './pages/About'
-import Services from './pages/Services'
-import Contact from './pages/Contact'
-import Signup from './pages/Signup'
-import Login from './pages/Login'
-import Profile from './pages/Profile'
-import ChangePassword from './pages/ChangePassword'
-import AdminOverview from './pages/AdminOverview'
-import AdminContent from './pages/AdminContent'
-import AdminServices from './pages/AdminServices'
-import AdminUsers from './pages/AdminUsers'
-import AdminMessages from './pages/AdminMessages'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import { Route, Routes } from "react-router";
+
+import WebsiteLayout from "./website/components/WebsiteLayout";
+import Home from "./website/pages/Home";
+import About from "./website/pages/About";
+import Services from "./website/pages/Services";
+import Contact from "./website/pages/Contact";
+import DashboardLayout from "./dashboard/components/DashboardLayout";
+import Login from "./dashboard/pages/Login";
+import AdminOverview from "./dashboard/pages/AdminOverview";
+import AdminServices from "./dashboard/pages/AdminServices";
+import AdminContent from "./dashboard/pages/AdminContent";
+import AdminMessages from "./dashboard/pages/AdminMessages";
+import AdminUsers from "./dashboard/pages/AdminUsers";
+import Profile from "./dashboard/pages/Profile";
+import ChangePassword from "./dashboard/pages/ChangePassword";
+import AdminOnly from "./dashboard/components/AdminOnly";
+
 function App() {
   return (
-    <>
-        <Navbar />
-      <Routes>
-        {/* Public pages */}
+    <Routes>
+      <Route element={<WebsiteLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
+      </Route>
 
-        {/* User pages */}
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/profile/password" element={<ChangePassword />} />
+      <Route path="/login" element={<Login />} />
 
-        {/* Admin pages */}
-        <Route path="/admin" element={<AdminOverview />} />
-        <Route path="/admin/content" element={<AdminContent />} />
-        <Route path="/admin/services" element={<AdminServices />} />
-        <Route path="/admin/users" element={<AdminUsers />} />
-        <Route path="/admin/messages" element={<AdminMessages />} />
-      </Routes>
-      <Footer />
-    </>
-  )
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route element={<AdminOnly />}>
+          <Route index element={<AdminOverview />} />
+          <Route path="services" element={<AdminServices />} />
+          <Route path="content" element={<AdminContent />} />
+          <Route path="messages" element={<AdminMessages />} />
+          <Route path="users" element={<AdminUsers />} />
+        </Route>
+        <Route path="profile" element={<Profile />} />
+        <Route path="change-password" element={<ChangePassword />} />
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;
