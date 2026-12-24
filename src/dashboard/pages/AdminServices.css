@@ -1,0 +1,130 @@
+.admin-form {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 36px;
+  padding: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 14px 6px 16px 8px;
+  background: #fff;
+}
+
+.admin-form h2 {
+  font-family: "Caveat Brush", cursive;
+  font-size: 30px;
+  margin: 0;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-form input:not([type="checkbox"]),
+.admin-form textarea {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px 4px 10px 5px;
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 19px;
+}
+
+.admin-form .admin-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.admin-check input {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-actions,
+.admin-row-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-form button,
+.admin-row-actions button {
+  padding: 6px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 10px 5px 12px 6px;
+  background: var(--marker);
+  font-family: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.admin-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.admin-secondary,
+.admin-row-actions button {
+  background: #fff;
+}
+
+.admin-row-actions .admin-danger:hover {
+  background: #fde2e2;
+  border-color: #a12626;
+  color: #a12626;
+}
+
+.admin-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fde2e2;
+  color: #a12626;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 2px dashed var(--ink);
+  border-radius: 10px 4px 12px 6px;
+  background: #fff;
+}
+
+.admin-list li.editing {
+  border-style: solid;
+  background: #FFF4A8;
+}
+
+.admin-list strong {
+  font-family: "Caveat Brush", cursive;
+  font-size: 24px;
+}
+
+.admin-list p {
+  margin: 4px 0 0;
+  font-size: 19px;
+}
+
+.admin-badge {
+  padding: 0 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px 3px 9px 4px;
+  font-size: 15px;
+}
