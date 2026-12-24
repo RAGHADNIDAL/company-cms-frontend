@@ -128,3 +128,10 @@
   border-radius: 8px 3px 9px 4px;
   font-size: 15px;
 }
+.admin-saved {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #DDF2E8;
+  color: #1f6b47;
+}
