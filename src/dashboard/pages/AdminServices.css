@@ -135,3 +135,11 @@
   background: #DDF2E8;
   color: #1f6b47;
 }
+.admin-meta {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.admin-message {
+  white-space: pre-line;
+}
