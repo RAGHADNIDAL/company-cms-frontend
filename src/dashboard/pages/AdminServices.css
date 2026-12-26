@@ -143,3 +143,17 @@
 .admin-message {
   white-space: pre-line;
 }
+.admin-list li.inactive {
+  opacity: 0.55;
+}
+
+.admin-badge-off {
+  margin-left: 6px;
+  border-color: #a12626;
+  color: #a12626;
+}
+.admin-badge-invited {
+  margin-left: 6px;
+  border-style: dashed;
+  background: #E3E8FF;
+}

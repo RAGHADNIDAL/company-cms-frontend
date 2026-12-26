@@ -15,6 +15,7 @@ import AdminUsers from "./dashboard/pages/AdminUsers";
 import Profile from "./dashboard/pages/Profile";
 import ChangePassword from "./dashboard/pages/ChangePassword";
 import AdminOnly from "./dashboard/components/AdminOnly";
+import SetPassword from "./dashboard/pages/SetPassword";
 
 function App() {
   return (
@@ -27,7 +28,7 @@ function App() {
       </Route>
 
       <Route path="/login" element={<Login />} />
-
+      <Route path="/set-password" element={<SetPassword />} />
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route element={<AdminOnly />}>
           <Route index element={<AdminOverview />} />
