@@ -38,7 +38,7 @@ function DashboardLayout() {
     <div className="dashboard">
         <Sidebar user={user} />
       <main className="dashboard-main">
-        <Outlet context={{ user }} />
+          <Outlet context={{ user, setUser }} />
       </main>
     </div>
   );

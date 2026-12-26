@@ -86,3 +86,13 @@
 .sidebar-logout:hover {
   background: var(--marker);
 }
+.sidebar-section {
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #d8d1c3;
+  color: var(--muted);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

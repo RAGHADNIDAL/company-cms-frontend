@@ -2,20 +2,34 @@ import { NavLink, useNavigate } from "react-router";
 import { clearToken } from "../../api";
 import "./Sidebar.css";
 
-const links = [
-  { to: "/dashboard", label: "Overview", end: true, adminOnly: true },
-  { to: "/dashboard/services", label: "Services", adminOnly: true },
-  { to: "/dashboard/content", label: "Website content", adminOnly: true },
-  { to: "/dashboard/messages", label: "Messages", adminOnly: true },
-  { to: "/dashboard/users", label: "Users", adminOnly: true },
+const adminLinks = [
+  { to: "/dashboard", label: "Overview", end: true },
+  { to: "/dashboard/services", label: "Services" },
+  { to: "/dashboard/content", label: "Website content" },
+  { to: "/dashboard/messages", label: "Messages" },
+  { to: "/dashboard/users", label: "Users" },
+];
+
+const accountLinks = [
   { to: "/dashboard/profile", label: "My profile" },
   { to: "/dashboard/change-password", label: "Change password" },
 ];
 
+function SidebarLinks({ links }) {
+  return (
+    <nav className="sidebar-nav">
+      {links.map((link) => (
+        <NavLink key={link.to} to={link.to} end={link.end} className="sidebar-link">
+          {link.label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
 function Sidebar({ user }) {
   const navigate = useNavigate();
   const isAdmin = user.role === "admin";
-  const visibleLinks = links.filter((link) => isAdmin || !link.adminOnly);
 
   function handleLogout() {
     clearToken();
@@ -30,13 +44,17 @@ function Sidebar({ user }) {
         <div className="sidebar-user-name">{user.name}</div>
       </div>
 
-      <nav className="sidebar-nav">
-        {visibleLinks.map((link) => (
-          <NavLink key={link.to} to={link.to} end={link.end} className="sidebar-link">
-            {link.label}
-          </NavLink>
-        ))}
-      </nav>
+      {isAdmin && (
+        <div>
+          <p className="sidebar-section">Manage website</p>
+          <SidebarLinks links={adminLinks} />
+        </div>
+      )}
+
+      <div>
+        <p className="sidebar-section">My account</p>
+        <SidebarLinks links={accountLinks} />
+      </div>
 
       <button type="button" className="sidebar-logout" onClick={handleLogout}>
         Log out

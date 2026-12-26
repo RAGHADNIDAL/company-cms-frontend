@@ -1,13 +1,13 @@
 import { Navigate, Outlet, useOutletContext } from "react-router";
 
 function AdminOnly() {
-  const { user } = useOutletContext();
+  const context = useOutletContext();
 
-  if (user.role !== "admin") {
+  if (context.user.role !== "admin") {
     return <Navigate to="/dashboard/profile" replace />;
   }
 
-  return <Outlet context={{ user }} />;
+  return <Outlet context={context} />;
 }
 
 export default AdminOnly;

@@ -1,16 +1,54 @@
-# React + Vite
+# Company CMS: Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website and admin dashboard for Ebtikar AI.
+Built with **React**, **Vite** and **React Router**.
 
-Currently, two official plugins are available:
+It talks to the API in the separate `company-cms-backend` repository.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+**Website (everyone)**
+- Home, About and Services, loaded from the API
+- Contact form that saves messages in the database
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Dashboard (logged-in people)**
+- My profile and Change password, for every account
+- Overview, Services, Website content, Messages and Users, for admins only
 
-## Expanding the ESLint configuration
+**Other**
+- Log in
+- Set password, opened from the invite email
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Requirements
+
+- Node.js 20 or newer
+- The backend running on http://localhost:8000
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+To log in, create an admin first with `python create_admin.py` in the backend.
+
+## How it connects to the API
+
+- All requests go through `src/api.js`. It adds the token to every request.
+- After login, the token is saved in `localStorage`.
+- If the API answers **401** (the token expired or is not valid), the token is removed and you go back to the login page.
+- The dashboard asks the API who you are (`/users/me`) before it opens.
+- Hiding admin links is only for a clean interface. The real protection is in the backend.
+
+## Project structure
+
+```
+src/
+  api.js         All calls to the backend
+  App.jsx        All the routes
+  website/       Public website: pages and components (Navbar, Footer)
+  dashboard/     Dashboard: pages and components (Sidebar, guards)
+```
