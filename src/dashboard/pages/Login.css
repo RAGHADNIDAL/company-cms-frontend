@@ -71,3 +71,8 @@
   text-align: center;
   color: var(--muted);
 }
+.login-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}

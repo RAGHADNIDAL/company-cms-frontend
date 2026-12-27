@@ -1,0 +1,91 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 0;
+}
+
+/* The sign hangs from two strings and swings */
+.not-found-sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 110px;
+  padding: 18px 44px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sketch);
+  background: var(--lavender);
+  box-shadow: var(--shadow-sketch);
+  transform-origin: 50% -110px;
+  animation: sign-swing 3s ease-in-out infinite;
+}
+
+.not-found-sign::before,
+.not-found-sign::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 110px;
+  background: var(--ink);
+}
+
+.not-found-sign::before {
+  left: 30%;
+  transform: rotate(14deg);
+  transform-origin: bottom;
+}
+
+.not-found-sign::after {
+  right: 30%;
+  transform: rotate(-14deg);
+  transform-origin: bottom;
+}
+
+.not-found-number {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 14vw, 120px);
+  line-height: 1;
+}
+
+.not-found-label {
+  font-family: var(--font-hand);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+@keyframes sign-swing {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.not-found h1 {
+  margin: 48px 0 12px;
+  font-size: clamp(36px, 6vw, 52px);
+}
+
+.not-found-text {
+  max-width: 460px;
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.not-found-text code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--paper-dark);
+  font-size: 14px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

@@ -2,6 +2,13 @@ import { useState } from "react";
 import { apiRequest } from "../../api";
 import "./Contact.css";
 
+// Change these to the real studio details
+const STUDIO = {
+  name: "Ebtikar AI Studio",
+  place: "bldr space, Amman, Jordan",
+  email: "Devebtikar@gmail.com",
+};
+
 const EMPTY_FORM = { name: "", email: "", message: "" };
 
 function Contact() {
@@ -9,6 +16,7 @@ function Contact() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -31,40 +39,87 @@ function Contact() {
     }
   }
 
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(STUDIO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   return (
-    <section className="page">
-      <h1>Contact us</h1>
-      <p className="contact-intro">Have a question about our courses? Send us a message.</p>
+    <section className="page contact">
+      <div className="contact-side reveal">
+        <span className="tag contact-hello">say hello!</span>
+        <h1>
+          Let's chat about your <span className="highlight contact-highlight">next AI project.</span>
+        </h1>
+        <p className="contact-intro">
+          Questions about our courses, private team workshops, or which course fits your level? Send us a note.
+        </p>
 
-      {sent ? (
-        <div className="contact-thanks">
-          <p>Thank you! We got your message and will reply soon.</p>
-          <button type="button" onClick={() => setSent(false)}>Send another message</button>
+        <div className="sketch-box contact-card">
+          <h2>{STUDIO.name}</h2>
+          <p>{STUDIO.place}</p>
+          <div className="contact-email">
+            <span>{STUDIO.email}</span>
+            <button type="button" onClick={copyEmail} className="contact-copy">
+              {copied ? "copied!" : "copy"}
+            </button>
+          </div>
+          <span className="contact-status" aria-live="polite">
+            {copied ? "Email copied to the clipboard" : ""}
+          </span>
         </div>
-      ) : (
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label>
-            Name
-            <input name="name" value={form.name} onChange={handleChange} required />
-          </label>
+      </div>
 
-          <label>
-            Email
-            <input type="email" name="email" value={form.email} onChange={handleChange} required />
-          </label>
+      <div className="sketch-box contact-box reveal">
+        {sent ? (
+          <div className="contact-thanks">
+            <svg className="contact-check" viewBox="0 0 52 52" aria-hidden="true">
+              <circle cx="26" cy="26" r="23" />
+              <path d="M15 27l7 7 15-16" />
+            </svg>
+            <h2>Thank you!</h2>
+            <p>We got your message and will reply soon.</p>
+            <button type="button" className="btn" onClick={() => setSent(false)}>
+              send another message
+            </button>
+          </div>
+        ) : (
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <label>
+              Your name
+              <input name="name" value={form.name} onChange={handleChange} maxLength={100} placeholder="Layla Mansour" required />
+            </label>
 
-          <label>
-            Message
-            <textarea name="message" rows="5" value={form.message} onChange={handleChange} required />
-          </label>
+            <label>
+              Email address
+              <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="layla@example.com" required />
+            </label>
 
-          {error && <p className="contact-error">{error}</p>}
+            <label>
+              Message
+              <textarea
+                name="message"
+                rows="5"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Tell us what you would like to build or learn..."
+                required
+              />
+            </label>
 
-          <button type="submit" disabled={sending}>
-            {sending ? "Sending..." : "Send"}
-          </button>
-        </form>
-      )}
+            {error && <p className="contact-error">{error}</p>}
+
+            <button type="submit" className="btn contact-send" disabled={sending}>
+              {sending ? "sending..." : "send message ➤"}
+            </button>
+          </form>
+        )}
+      </div>
     </section>
   );
 }

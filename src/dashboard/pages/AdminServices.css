@@ -157,3 +157,13 @@
   border-style: dashed;
   background: #E3E8FF;
 }
+.admin-row-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.admin-badge-tag {
+  margin-left: 6px;
+  background: var(--lavender);
+}

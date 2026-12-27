@@ -13,18 +13,34 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+// Turns one 422 item into "home heading: String should have at least 1 character"
+function formatValidationError(item) {
+  const field = item.loc
+    .filter((part) => part !== "body")
+    .join(" ")
+    .replaceAll("_", " ");
+  const message = item.msg.replace("Value error, ", "");
+  return field ? `${field}: ${message}` : message;
+}
+
 async function readError(response) {
   try {
     const data = await response.json();
+
+    // 400, 401, 403, 404, 409: the backend sends one text message
     if (typeof data.detail === "string") {
       return data.detail;
+    }
+
+    // 422: the backend sends a list, one item for each wrong field
+    if (Array.isArray(data.detail)) {
+      return data.detail.map(formatValidationError).join(" · ");
     }
   } catch {
     // The response had no JSON body
   }
   return "Something went wrong. Please try again.";
 }
-
 export async function apiRequest(path, { method = "GET", body } = {}) {
   const headers = {};
   const token = getToken();

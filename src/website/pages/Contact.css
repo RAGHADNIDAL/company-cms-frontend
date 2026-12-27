@@ -1,70 +1,199 @@
-.contact-intro {
-  font-size: 22px;
-  color: var(--muted);
-  margin: -8px 0 28px;
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+  padding-top: 56px;
 }
 
-.contact-form,
-.contact-thanks {
-  max-width: 560px;
+.contact-hello {
+  background: var(--pink);
+  transform: rotate(-3deg);
+}
+
+.contact-side h1 {
+  margin: 18px 0 16px;
+  font-size: clamp(42px, 6vw, 60px);
+}
+
+.contact-highlight {
+  display: inline;
+  padding: 0 10px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.contact-intro {
+  margin: 0 0 28px;
+  max-width: 380px;
+  color: var(--muted);
+}
+
+.contact-card {
+  padding: 20px 22px;
+  background: var(--yellow);
+  transform: rotate(-1.5deg);
+  transition: transform 0.4s var(--bounce);
+}
+
+.contact-card:hover {
+  transform: rotate(0.5deg) translateY(-4px);
+}
+
+.contact-card h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.contact-card p {
+  margin: 0 0 8px;
+}
+
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.contact-copy {
+  padding: 1px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s var(--bounce);
+}
+
+.contact-copy:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.contact-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.contact-box {
+  padding: 28px;
+  background: #fffdf8;
+}
+
+.contact-form {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 28px;
-  border: 2px solid var(--ink);
-  border-radius: 14px 6px 16px 8px;
-  background: #fff;
-  transform: rotate(-0.5deg);
 }
 
 .contact-form label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 22px;
-  font-weight: 700;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .contact-form input,
 .contact-form textarea {
-  padding: 10px 12px;
+  padding: 11px 16px;
   border: 2px solid var(--ink);
-  border-radius: 8px 4px 10px 5px;
+  border-radius: 14px;
   background: var(--paper);
   font-family: inherit;
-  font-size: 20px;
+  font-size: 15px;
+  transition: box-shadow 0.25s, transform 0.25s var(--bounce);
 }
 
 .contact-form textarea {
   resize: vertical;
 }
 
-.contact-form button,
-.contact-thanks button {
-  align-self: flex-start;
-  padding: 8px 24px;
-  border: 2px solid var(--ink);
-  border-radius: 10px 5px 12px 6px;
-  background: var(--marker);
-  font-family: inherit;
-  font-size: 22px;
-  cursor: pointer;
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--lavender);
+  transform: translate(-2px, -2px);
 }
 
-.contact-form button:disabled {
+.contact-send {
+  align-self: flex-start;
+  background: var(--mint);
+}
+
+.contact-send:disabled {
   opacity: 0.6;
   cursor: wait;
-}
-
-.contact-thanks p {
-  margin: 0;
-  font-size: 24px;
 }
 
 .contact-error {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #fde2e2;
   color: #a12626;
+}
+
+/* Thank-you state */
+.contact-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 8px;
+}
+
+.contact-thanks h2 {
+  margin: 12px 0 6px;
+  font-size: 44px;
+}
+
+.contact-thanks p {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.contact-check {
+  width: 84px;
+  height: 84px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-check circle {
+  fill: var(--mint);
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: draw-line 0.7s ease-out forwards;
+}
+
+.contact-check path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw-line 0.5s 0.6s ease-out forwards;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 40px;
+  }
 }

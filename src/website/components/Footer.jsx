@@ -1,12 +1,18 @@
-import './Footer.css'
+import Logo from "../../components/Logo";
+import "./Footer.css";
 
 function Footer() {
   return (
-    <footer className="footer">
-      <span>Ebtikar AI, at bldr space, Amman</span>
-      <span>Training for the future of AI</span>
+    <footer className="footer reveal">
+      <div className="footer-inner">
+        <span className="footer-brand">
+          <Logo size={30} />
+          <span className="footer-place">· Amman, Jordan</span>
+        </span>
+        <span className="footer-note">Every course ends with a real project.</span>
+      </div>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;

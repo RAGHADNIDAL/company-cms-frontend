@@ -1,22 +1,80 @@
-import { Link } from 'react-router'
-import './Navbar.css'
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router";
+import Logo from "../../components/Logo";
+import "./Navbar.css";
+
+const LINKS = [
+  { to: "/", label: "home" },
+  { to: "/#about", label: "about", hash: "#about" },
+  { to: "/services", label: "services" },
+  { to: "/contact", label: "contact" },
+];
 
 function Navbar() {
-  return (
-    <nav className="navbar">
-    <Link to="/" className="navbar-logo">Ebtikar AI</Link>
-      <div className="navbar-links">
-        <Link to="/">home</Link>
-        <Link to="/about">about</Link>
-        <Link to="/services">services</Link>
-        <Link to="/contact">contact</Link>
-      </div>
+  const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-      <div className="navbar-buttons">
-        <Link to="/login" className="btn">log in</Link>
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 10);
+    }
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  function isActive(link) {
+    if (link.hash) {
+      return location.pathname === "/" && location.hash === link.hash;
+    }
+    if (link.to === "/") {
+      return location.pathname === "/" && location.hash === "";
+    }
+    return location.pathname.startsWith(link.to);
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  return (
+    <header className={scrolled ? "navbar is-scrolled" : "navbar"}>
+      <div className="navbar-inner">
+        <Link to="/" className="navbar-logo" onClick={closeMenu}>
+          <Logo size={38} />
+        </Link>
+        <button
+          type="button"
+          className="navbar-toggle"
+          aria-label="Open the menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav className={menuOpen ? "navbar-links is-open" : "navbar-links"}>
+          {LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={isActive(link) ? "navbar-link active" : "navbar-link"}
+              aria-current={isActive(link) ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link to="/login" className="btn navbar-login" onClick={closeMenu}>
+            log in
+          </Link>
+        </nav>
       </div>
-    </nav>
-  )
+    </header>
+  );
 }
 
-export default Navbar
+export default Navbar;

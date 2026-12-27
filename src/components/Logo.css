@@ -1,0 +1,22 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  display: block;
+  transition: transform 0.6s var(--bounce);
+}
+
+/* The swirl spins when you hover the logo */
+.logo:hover .logo-mark {
+  transform: rotate(180deg);
+}
+
+.logo-name {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}

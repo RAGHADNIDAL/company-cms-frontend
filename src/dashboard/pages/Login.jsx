@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { login } from "../../api";
+import Logo from "../../components/Logo";
 import "./Login.css";
 
 function Login() {
@@ -28,6 +29,9 @@ function Login() {
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
+        <div className="login-logo">
+          <Logo size={56} />
+        </div>
         <h1>Log in</h1>
         <p className="login-hint">For the Ebtikar AI team.</p>
 

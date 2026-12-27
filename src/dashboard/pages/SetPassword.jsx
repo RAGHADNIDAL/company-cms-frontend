@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { apiRequest } from "../../api";
+import Logo from "../../components/Logo";
 import "./Login.css";
 
 function SetPassword() {
@@ -38,6 +39,9 @@ function SetPassword() {
     return (
       <div className="login-page">
         <div className="login-card">
+          <div className="login-logo">
+            <Logo size={56} />
+          </div>
           <h1>Invalid link</h1>
           <p className="login-hint">This link has no invite in it. Ask the admin to send you a new invite.</p>
           <Link to="/" className="login-back">← Back to website</Link>
@@ -50,6 +54,9 @@ function SetPassword() {
     return (
       <div className="login-page">
         <div className="login-card">
+          <div className="login-logo">
+            <Logo size={56} />
+          </div>
           <h1>Password set!</h1>
           <p className="login-hint">You can now log in with your email and your new password.</p>
           <button type="button" onClick={() => navigate("/login")}>Go to log in</button>
@@ -61,6 +68,9 @@ function SetPassword() {
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
+        <div className="login-logo">
+          <Logo size={56} />
+        </div>
         <h1>Set your password</h1>
         <p className="login-hint">Welcome to the Ebtikar AI team. Choose a password with at least 8 characters.</p>
 

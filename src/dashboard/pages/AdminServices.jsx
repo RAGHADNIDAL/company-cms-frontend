@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "../../api";
 import "./AdminServices.css";
 
-const EMPTY_FORM = { title: "", description: "", is_featured: false };
+const EMPTY_FORM = { title: "", description: "", is_featured: false, duration: "", tag: "" };
+const TAG_IDEAS = ["popular", "workshop", "team track", "new", "beginner friendly"];
 
 function AdminServices() {
   const [services, setServices] = useState([]);
@@ -28,6 +29,8 @@ function AdminServices() {
       title: service.title,
       description: service.description,
       is_featured: service.is_featured,
+      duration: service.duration ?? "",
+      tag: service.tag ?? "",
     });
     setError("");
   }
@@ -41,13 +44,14 @@ function AdminServices() {
     event.preventDefault();
     setError("");
     setSaving(true);
+        const body = { ...form, duration: form.duration.trim() || null, tag: form.tag.trim() || null };
 
     try {
       if (editingId === null) {
-        const created = await apiRequest("/services", { method: "POST", body: form });
+        const created = await apiRequest("/services", { method: "POST", body });
         setServices([...services, created]);
       } else {
-        const updated = await apiRequest(`/services/${editingId}`, { method: "PUT", body: form });
+        const updated = await apiRequest(`/services/${editingId}`, { method: "PUT", body });
         setServices(services.map((s) => (s.id === updated.id ? updated : s)));
       }
       cancelEdit();
@@ -87,6 +91,29 @@ function AdminServices() {
           Description
           <textarea name="description" rows="3" value={form.description} onChange={handleChange} required />
         </label>
+                <div className="admin-row-fields">
+          <label>
+            Duration
+            <input name="duration" value={form.duration} onChange={handleChange} maxLength={50} placeholder="4 weeks" />
+          </label>
+
+          <label>
+            Tag
+            <input
+              name="tag"
+              list="tag-ideas"
+              value={form.tag}
+              onChange={handleChange}
+              maxLength={30}
+              placeholder="popular"
+            />
+            <datalist id="tag-ideas">
+              {TAG_IDEAS.map((idea) => (
+                <option key={idea} value={idea} />
+              ))}
+            </datalist>
+          </label>
+        </div>
 
         <label className="admin-check">
           <input type="checkbox" name="is_featured" checked={form.is_featured} onChange={handleChange} />
@@ -112,6 +139,8 @@ function AdminServices() {
           <li key={service.id} className={service.id === editingId ? "editing" : ""}>
             <div>
               <strong>{service.title}</strong> {service.is_featured && <span className="admin-badge">featured</span>}
+              {service.tag && <span className="admin-badge admin-badge-tag">{service.tag}</span>}
+              {service.duration && <span className="admin-meta"> · {service.duration}</span>}
               <p>{service.description}</p>
             </div>
             <div className="admin-row-actions">
