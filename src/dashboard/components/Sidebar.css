@@ -170,3 +170,70 @@
     transform: translateY(-12px);
   }
 }
+/* The bean sits on the dashed line */
+.sidebar {
+  position: relative;
+}
+
+.sidebar-buddy {
+  position: absolute;
+  top: 190px;
+  right: -27px;
+  z-index: 5;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.3s var(--bounce);
+}
+
+.sidebar-buddy:hover {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.sidebar-buddy:focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+/* Icons sit next to their labels */
+.sidebar-link,
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.sidebar {
+  transition: width 0.45s var(--bounce), padding 0.45s var(--bounce);
+}
+
+/* The small sidebar: only on big screens */
+@media (min-width: 821px) {
+  .sidebar.is-collapsed {
+    width: 78px;
+    padding-inline: 12px;
+  }
+
+  .sidebar.is-collapsed .sidebar-link-label,
+  .sidebar.is-collapsed .sidebar-user-name,
+  .sidebar.is-collapsed .sidebar-section {
+    display: none;
+  }
+
+  .sidebar.is-collapsed .sidebar-user {
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: none;
+    transform: none;
+  }
+
+  .sidebar.is-collapsed .sidebar-link,
+  .sidebar.is-collapsed .sidebar-logout {
+    justify-content: center;
+    width: 100%;
+    padding: 8px 0;
+  }
+}

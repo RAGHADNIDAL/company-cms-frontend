@@ -1,0 +1,34 @@
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.avatar-body.is-animated {
+  transform-origin: 40px 86px;
+  animation: avatar-bob 2.6s ease-in-out infinite;
+}
+
+.avatar-body.is-animated .avatar-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: avatar-blink 4.2s infinite;
+}
+
+@keyframes avatar-bob {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.03);
+  }
+}
+
+@keyframes avatar-blink {
+  0%, 93%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}

@@ -1,0 +1,65 @@
+.bean {
+  display: block;
+  overflow: visible;
+}
+
+.bean-shape,
+.bean-foot {
+  fill: var(--yellow);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.bean-leaf {
+  fill: #7bc67e;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.bean-blush {
+  fill: var(--pink);
+}
+
+.bean-eyes {
+  fill: var(--ink);
+  transition: transform 0.2s ease-out;
+}
+
+/* Blink: the eyes squash for a moment every few seconds */
+.bean-eyes ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bean-blink 4s infinite;
+}
+
+.bean-smile {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* The body bobs softly on its feet */
+.bean-body {
+  transform-origin: 40px 85px;
+  animation: bean-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes bean-blink {
+  0%, 93%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bean-bob {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-3px) scaleY(1.03);
+  }
+}
