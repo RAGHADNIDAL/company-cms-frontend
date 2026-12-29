@@ -35,7 +35,6 @@ function App() {
 
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route element={<AdminOnly />}>
-          <Route path="images" element={<AdminImages />} />
           <Route index element={<AdminOverview />} />
           <Route path="services" element={<AdminServices />} />
           <Route path="content" element={<AdminContent />} />
@@ -43,6 +42,7 @@ function App() {
           <Route path="users" element={<AdminUsers />} />
         </Route>
         <Route path="profile" element={<Profile />} />
+        <Route path="images" element={<AdminImages />} />
         <Route path="change-password" element={<ChangePassword />} />
       </Route>
     </Routes>

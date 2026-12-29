@@ -135,3 +135,8 @@
 .admin-actions .admin-secondary {
   background: #fff;
 }
+.image-card-desc {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}

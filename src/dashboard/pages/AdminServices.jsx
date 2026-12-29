@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
-import { apiRequest } from "../../api";
+import { ImagePlus, Search } from "lucide-react";
+import { API_URL, apiRequest } from "../../api";
+import ImagePicker from "../../components/ImagePicker";
 import Pagination from "../../components/Pagination";
 import "./AdminServices.css";
 import "./AdminMessages.css";
-
-const EMPTY_FORM = { title: "", description: "", is_featured: false, duration: "", tag: "" };
+const EMPTY_FORM = { title: "", description: "", is_featured: false, duration: "", tag: "", image: null };
 const TAG_IDEAS = ["popular", "workshop", "team track", "new", "beginner friendly"];
 const PAGE_SIZE = 10;
 
@@ -15,7 +15,7 @@ function AdminServices() {
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
@@ -74,6 +74,7 @@ function AdminServices() {
       is_featured: service.is_featured,
       duration: service.duration ?? "",
       tag: service.tag ?? "",
+      image: service.image ?? null,
     });
     setError("");
   }
@@ -87,8 +88,14 @@ function AdminServices() {
     event.preventDefault();
     setError("");
     setSaving(true);
-    const body = { ...form, duration: form.duration.trim() || null, tag: form.tag.trim() || null };
-
+    const body = {
+      title: form.title,
+      description: form.description,
+      is_featured: form.is_featured,
+      duration: form.duration.trim() || null,
+      tag: form.tag.trim() || null,
+      image_id: form.image ? form.image.id : null,
+    };
     try {
       if (editingId === null) {
         await apiRequest("/services", { method: "POST", body });
@@ -168,7 +175,26 @@ function AdminServices() {
             </datalist>
           </label>
         </div>
-
+        <div className="service-image-field">
+          <span className="service-image-label">Image</span>
+          {form.image ? (
+            <div className="service-image-chosen">
+              <img src={API_URL + form.image.url} alt={form.image.alt_text} />
+              <button type="button" className="admin-secondary" onClick={() => setPickerOpen(true)}>
+                Change
+              </button>
+              <button type="button" className="admin-secondary" onClick={() => setForm({ ...form, image: null })}>
+                Remove
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="service-image-choose" onClick={() => setPickerOpen(true)}>
+              <ImagePlus size={20} aria-hidden="true" />
+              Choose image
+            </button>
+          )}
+          <span className="admin-meta">Without an image, the website shows one of its default pictures.</span>
+        </div>
         <label className="admin-check">
           <input type="checkbox" name="is_featured" checked={form.is_featured} onChange={handleChange} />
           Show on the home page (featured)
@@ -217,6 +243,9 @@ function AdminServices() {
       <ul className="admin-list">
         {services.map((service) => (
           <li key={service.id} className={service.id === editingId ? "editing" : ""}>
+            {service.image && (
+              <img className="service-thumb" src={API_URL + service.image.url} alt="" />
+            )}
             <div>
               <strong>{service.title}</strong> {service.is_featured && <span className="admin-badge">featured</span>}
               {service.tag && <span className="admin-badge admin-badge-tag">{service.tag}</span>}
@@ -232,6 +261,11 @@ function AdminServices() {
       </ul>
 
       <Pagination page={page} pages={pages} onChange={setPage} />
+            <ImagePicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        onPick={(image) => setForm({ ...form, image })}
+      />
     </section>
   );
 }

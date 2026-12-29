@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Copy, Search, Trash2, Upload } from "lucide-react";
+import { useOutletContext } from "react-router";
+import { Copy, Download, Search, Trash2, Upload } from "lucide-react";
 import { API_URL, apiRequest } from "../../api";
 import Pagination from "../../components/Pagination";
 import "./AdminServices.css";
@@ -16,6 +17,9 @@ function formatSize(bytes) {
 }
 
 function AdminImages() {
+  const { user } = useOutletContext();
+  const isAdmin = user.role === "admin";
+
   const [images, setImages] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -158,11 +162,30 @@ function AdminImages() {
   }
 
   async function copyLink(image) {
+    setError("");
     try {
       await navigator.clipboard.writeText(API_URL + image.url);
       setNotice("Link copied");
     } catch {
       setError("Could not copy the link");
+    }
+  }
+
+  // Download the file itself (the "download" attribute alone does not work
+  // across ports, so we fetch it and save it from a temporary link)
+  async function downloadImage(image) {
+    setError("");
+    try {
+      const response = await fetch(API_URL + image.url);
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = image.original_name;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch {
+      setError("Could not download the image");
     }
   }
 
@@ -187,62 +210,72 @@ function AdminImages() {
     <section>
       <h1>Images</h1>
 
-      <form className="admin-form" onSubmit={handleUpload}>
-        <h2>Upload an image</h2>
+      {isAdmin ? (
+        <form className="admin-form" onSubmit={handleUpload}>
+          <h2>Upload an image</h2>
 
-        {!file ? (
-          <label
-            className={dragging ? "image-drop is-dragging" : "image-drop"}
-            onDragOver={(event) => {
-              event.preventDefault();
-              setDragging(true);
-            }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={handleDrop}
-          >
-            <Upload size={28} aria-hidden="true" />
-            <span className="image-drop-title">Drop an image here, or click to choose</span>
-            <span className="admin-meta">JPG, PNG, WebP or GIF · up to 5 MB</span>
-            <input
-              type="file"
-              accept={ACCEPTED.join(",")}
-              className="image-drop-input"
-              onChange={(event) => chooseFile(event.target.files[0])}
-            />
-          </label>
-        ) : (
-          <div className="image-chosen">
-            <img src={preview} alt="" />
-            <div className="image-chosen-info">
-              <strong>{file.name}</strong>
-              <span className="admin-meta">{formatSize(file.size)}</span>
-              <label>
-                Description (alt text)
-                <input
-                  value={altText}
-                  onChange={(event) => setAltText(event.target.value)}
-                  maxLength={255}
-                  placeholder="Students building a robot on project day"
-                />
-              </label>
+          {!file ? (
+            <label
+              className={dragging ? "image-drop is-dragging" : "image-drop"}
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={handleDrop}
+            >
+              <Upload size={28} aria-hidden="true" />
+              <span className="image-drop-title">Drop an image here, or click to choose</span>
+              <span className="admin-meta">JPG, PNG, WebP or GIF · up to 5 MB</span>
+              <input
+                type="file"
+                accept={ACCEPTED.join(",")}
+                className="image-drop-input"
+                onChange={(event) => chooseFile(event.target.files[0])}
+              />
+            </label>
+          ) : (
+            <div className="image-chosen">
+              <img src={preview} alt="" />
+              <div className="image-chosen-info">
+                <strong>{file.name}</strong>
+                <span className="admin-meta">{formatSize(file.size)}</span>
+                <label>
+                  Description (alt text)
+                  <input
+                    value={altText}
+                    onChange={(event) => setAltText(event.target.value)}
+                    maxLength={255}
+                    placeholder="Students building a robot on project day"
+                  />
+                </label>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {error && <p className="admin-error">{error}</p>}
-        {notice && <p className="admin-saved">{notice}</p>}
+          {error && <p className="admin-error">{error}</p>}
+          {notice && <p className="admin-saved">{notice}</p>}
 
-        {file && (
-          <div className="admin-actions">
-            <button type="submit" disabled={uploading}>
-              {uploading ? "Uploading..." : "Upload"}
-            </button>
-            <button type="button" className="admin-secondary" onClick={clearChoice}>
-              Cancel
-            </button>
-          </div>
-        )}
-      </form>
+          {file && (
+            <div className="admin-actions">
+              <button type="submit" disabled={uploading}>
+                {uploading ? "Uploading..." : "Upload"}
+              </button>
+              <button type="button" className="admin-secondary" onClick={clearChoice}>
+                Cancel
+              </button>
+            </div>
+          )}
+        </form>
+      ) : (
+        <>
+          <p className="admin-meta">
+            The team's shared images. Download one or copy its link to use it anywhere.
+          </p>
+          {error && <p className="admin-error">{error}</p>}
+          {notice && <p className="admin-saved">{notice}</p>}
+        </>
+      )}
 
       <div className="users-header">
         <h2>Library</h2>
@@ -267,7 +300,13 @@ function AdminImages() {
 
       {loading && <p>Loading...</p>}
       {!loading && images.length === 0 && (
-        <p>{search.trim() ? "No images match your search." : "No images yet. Upload the first one above."}</p>
+        <p>
+          {search.trim()
+            ? "No images match your search."
+            : isAdmin
+              ? "No images yet. Upload the first one above."
+              : "No images in the library yet."}
+        </p>
       )}
 
       <ul className="image-grid">
@@ -282,36 +321,61 @@ function AdminImages() {
                 <strong className="image-card-name" title={image.original_name}>
                   {image.original_name}
                 </strong>
-                <span className="admin-meta">{formatSize(image.size_bytes)}</span>
-
-                <label className="image-card-alt">
-                  Description
-                  <input
-                    value={draft}
-                    onChange={(event) => setDrafts({ ...drafts, [image.id]: event.target.value })}
-                    maxLength={255}
-                    placeholder="Describe the image"
-                  />
-                </label>
-                {!image.alt_text && !changed && (
-                  <span className="image-card-warning">No description yet</span>
+                <span className="admin-meta">
+                  {formatSize(image.size_bytes)}
+                  {image.used_count > 0 &&
+                    ` · used in ${image.used_count} ${image.used_count === 1 ? "service" : "services"}`}
+                </span>
+                {isAdmin ? (
+                  <>
+                    <label className="image-card-alt">
+                      Description
+                      <input
+                        value={draft}
+                        onChange={(event) => setDrafts({ ...drafts, [image.id]: event.target.value })}
+                        maxLength={255}
+                        placeholder="Describe the image"
+                      />
+                    </label>
+                    {!image.alt_text && !changed && (
+                      <span className="image-card-warning">No description yet</span>
+                    )}
+                  </>
+                ) : (
+                  <p className="image-card-desc">{image.alt_text || "No description"}</p>
                 )}
 
                 <div className="image-card-actions">
-                  {changed && (
+                  {isAdmin && changed && (
                     <button type="button" onClick={() => saveAlt(image)}>Save</button>
                   )}
-                  <button type="button" onClick={() => copyLink(image)} aria-label={`Copy the link of ${image.original_name}`}>
-                    <Copy size={16} aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={() => downloadImage(image)}
+                    aria-label={`Download ${image.original_name}`}
+                    title="Download"
+                  >
+                    <Download size={16} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    className="admin-danger"
-                    onClick={() => handleDelete(image)}
-                    aria-label={`Delete ${image.original_name}`}
+                    onClick={() => copyLink(image)}
+                    aria-label={`Copy the link of ${image.original_name}`}
+                    title="Copy link"
                   >
-                    <Trash2 size={16} aria-hidden="true" />
+                    <Copy size={16} aria-hidden="true" />
                   </button>
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      className="admin-danger"
+                      onClick={() => handleDelete(image)}
+                      aria-label={`Delete ${image.original_name}`}
+                      title="Delete"
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
             </li>

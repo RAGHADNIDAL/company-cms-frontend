@@ -31,6 +31,9 @@ const accountLinks = [
   { to: "/dashboard/change-password", label: "Change password", icon: KeyRound },
 ];
 
+// Regular team members see the shared image library here
+const teamLinks = [{ to: "/dashboard/images", label: "Images", icon: ImageIcon }];
+
 const COLLAPSED_KEY = "sidebar-collapsed";
 
 // Reads the saved choice, so the sidebar stays small after a refresh
@@ -115,10 +118,15 @@ function Sidebar({ user }) {
               <div className="sidebar-user-name">{user.name}</div>
         </div>
 
-        {isAdmin && (
+        {isAdmin ? (
           <div>
             <p className="sidebar-section">Manage website</p>
             <SidebarLinks links={adminLinks} collapsed={collapsed} onNavigate={closeMenu} />
+          </div>
+        ) : (
+          <div>
+            <p className="sidebar-section">Team</p>
+            <SidebarLinks links={teamLinks} collapsed={collapsed} onNavigate={closeMenu} />
           </div>
         )}
 
