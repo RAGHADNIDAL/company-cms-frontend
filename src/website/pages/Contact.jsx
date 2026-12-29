@@ -1,17 +1,11 @@
 import { useState } from "react";
 import { apiRequest } from "../../api";
+import { useSiteSettings } from "../../SiteSettings";
 import "./Contact.css";
-
-// Change these to the real studio details
-const STUDIO = {
-  name: "Ebtikar AI Studio",
-  place: "bldr space, Amman, Jordan",
-  email: "Devebtikar@gmail.com",
-};
-
 const EMPTY_FORM = { name: "", email: "", message: "" };
 
 function Contact() {
+  const { settings } = useSiteSettings();
   const [form, setForm] = useState(EMPTY_FORM);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -41,7 +35,7 @@ function Contact() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(STUDIO.email);
+      await navigator.clipboard.writeText(settings.contact_email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -61,14 +55,23 @@ function Contact() {
         </p>
 
         <div className="sketch-box contact-card">
-          <h2>{STUDIO.name}</h2>
-          <p>{STUDIO.place}</p>
+          <h2>{settings.site_name}</h2>
+          {settings.address && <p>{settings.address}</p>}
+
           <div className="contact-email">
-            <span>{STUDIO.email}</span>
+            <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a>
             <button type="button" onClick={copyEmail} className="contact-copy">
               {copied ? "copied!" : "copy"}
             </button>
           </div>
+
+          {settings.contact_phone && (
+            <p className="contact-line">
+              <a href={`tel:${settings.contact_phone.replace(/\s/g, "")}`}>{settings.contact_phone}</a>
+            </p>
+          )}
+          {settings.opening_hours && <p className="contact-line">{settings.opening_hours}</p>}
+
           <span className="contact-status" aria-live="polite">
             {copied ? "Email copied to the clipboard" : ""}
           </span>

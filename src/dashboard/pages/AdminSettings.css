@@ -1,0 +1,32 @@
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 760px;
+}
+
+.settings-group {
+  margin: 0;
+  min-width: 0;
+}
+
+.settings-group legend {
+  padding: 2px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-family: "Caveat Brush", cursive;
+  font-size: 24px;
+}
+
+.settings-group:nth-of-type(2) legend {
+  background: var(--mint);
+}
+
+.settings-group:nth-of-type(3) legend {
+  background: var(--pink);
+}
+
+.settings-group:nth-of-type(4) legend {
+  background: var(--lavender);
+}

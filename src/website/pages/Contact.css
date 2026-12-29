@@ -197,3 +197,11 @@
     padding-top: 40px;
   }
 }
+.contact-card a {
+  color: var(--ink);
+}
+
+.contact-line {
+  margin: 8px 0 0;
+  font-size: 14px;
+}

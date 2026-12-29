@@ -7,6 +7,7 @@
 .logo-mark {
   display: block;
   transition: transform 0.6s var(--bounce);
+  object-fit: contain;
 }
 
 /* The swirl spins when you hover the logo */

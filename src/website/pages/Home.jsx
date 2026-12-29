@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { apiRequest } from "../../api";
+import { API_URL, apiRequest } from "../../api";
 import useReveal from "../../hooks/useReveal";
 import HangingCard from "../components/HangingCard";
 import { serviceImage } from "../serviceImages";
 import aboutVideo from "../../assets/about-video.mp4";
 import aboutPoster from "../../assets/about-video-poster.jpg";
+import { useSiteSettings } from "../../SiteSettings";
 import "./Home.css";
 
 // Shown until the real content arrives, or if the backend is not reachable
@@ -40,7 +41,7 @@ function splitHeading(text) {
 function Home() {
   const [content, setContent] = useState(DEFAULT_CONTENT);
   const [services, setServices] = useState([]);
-
+  const { settings } = useSiteSettings();
   useReveal(services.length);
 
   useEffect(() => {
@@ -116,6 +117,12 @@ function Home() {
 
           <figure className="home-photo reveal">
             <span className="home-photo-tape" aria-hidden="true" />
+             {settings.home_image ? (
+            <img
+              src={API_URL + settings.home_image.url}
+              alt={settings.home_image.alt_text}
+            />
+          ) : (
             <video
               src={aboutVideo}
               poster={aboutPoster}
@@ -126,8 +133,9 @@ function Home() {
               playsInline
               aria-label="Ebtikar AI learners finishing a project together and cheering"
             />
-            <figcaption>project day, it works!</figcaption>
-          </figure>
+          )}
+          {!settings.home_image && <figcaption>project day, it works!</figcaption>}
+                    </figure>
         </div>
 
         <h3 className="home-teach-title reveal">How we like to teach</h3>

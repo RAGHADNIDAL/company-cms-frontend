@@ -10,6 +10,7 @@ import {
   Sparkles,
   UserRound,
   Users,
+  Settings,
 } from "lucide-react";
 import { clearToken } from "../../api";
 import Logo from "../../components/Logo";
@@ -24,6 +25,7 @@ const adminLinks = [
   { to: "/dashboard/messages", label: "Messages", icon: Mail },
   { to: "/dashboard/images", label: "Images", icon: ImageIcon },
   { to: "/dashboard/users", label: "Users", icon: Users },
+    { to: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
 const accountLinks = [

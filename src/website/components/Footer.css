@@ -33,3 +33,22 @@
 .footer-place {
   color: var(--muted);
 }
+.footer-socials {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-socials a {
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s var(--bounce);
+}
+
+.footer-socials a:hover {
+  display: inline-block;
+  transform: translateY(-2px) rotate(-4deg);
+  text-decoration: underline wavy;
+}
