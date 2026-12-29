@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "../../api";
 import useReveal from "../../hooks/useReveal";
 import HangingCard from "../components/HangingCard";
-import { serviceImage } from "../serviceImages";
+import { imageForService } from "../serviceImages";
 import "./Services.css";
 
 const PER_ROW = 3;
@@ -53,7 +53,7 @@ function Services() {
                   index={index}
                   title={service.title}
                   description={service.description}
-                  image={serviceImage(index)}
+image={imageForService(service, index)}
                   tag={service.tag || (service.is_featured ? "featured" : null)}
                   duration={service.duration}
                 />
