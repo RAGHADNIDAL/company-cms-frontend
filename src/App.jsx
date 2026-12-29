@@ -17,6 +17,7 @@ import AdminMessages from "./dashboard/pages/AdminMessages";
 import AdminUsers from "./dashboard/pages/AdminUsers";
 import Profile from "./dashboard/pages/Profile";
 import ChangePassword from "./dashboard/pages/ChangePassword";
+import AdminImages from "./dashboard/pages/AdminImages";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
 
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route element={<AdminOnly />}>
+          <Route path="images" element={<AdminImages />} />
           <Route index element={<AdminOverview />} />
           <Route path="services" element={<AdminServices />} />
           <Route path="content" element={<AdminContent />} />

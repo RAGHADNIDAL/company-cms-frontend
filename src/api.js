@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8000";
+export const API_URL = "http://localhost:8000";
 const TOKEN_KEY = "token";
 
 export function getToken() {
@@ -48,16 +48,19 @@ export async function apiRequest(path, { method = "GET", body } = {}) {
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  if (body !== undefined) {
+  // A file upload (FormData) sets its own Content-Type; everything else is JSON
+  const isForm = body instanceof FormData;
+
+  if (body !== undefined && !isForm) {
     headers["Content-Type"] = "application/json";
   }
 
   const response = await fetch(API_URL + path, {
     method,
     headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
-
+  
   if (response.status === 401 && token) {
     clearToken();
     window.location.href = "/login";

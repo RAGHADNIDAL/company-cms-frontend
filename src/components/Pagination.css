@@ -1,0 +1,40 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  min-width: 40px;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px 5px 12px 6px;
+  background: #fff;
+  font-family: "Caveat", cursive;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s var(--bounce);
+}
+
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-3deg);
+}
+
+.pagination button.active {
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pagination-gap {
+  font-size: 20px;
+  color: var(--muted);
+}

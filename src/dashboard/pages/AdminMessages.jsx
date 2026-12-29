@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../../api";
+import Pagination from "../../components/Pagination";
 import "./AdminServices.css";
 import "./AdminMessages.css";
+import { Search } from "lucide-react";
+const PAGE_SIZE = 10;
 
 const TABS = [
   { value: "inbox", label: "inbox" },
@@ -36,6 +39,10 @@ function AdminMessages() {
   const [messages, setMessages] = useState([]);
   const [tab, setTab] = useState("inbox");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [reload, setReload] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -47,14 +54,17 @@ function AdminMessages() {
       setLoading(true);
       setError("");
 
-      const params = new URLSearchParams({ status: tab });
+      const params = new URLSearchParams({ status: tab, page, page_size: PAGE_SIZE });
       if (search.trim()) {
         params.set("search", search.trim());
       }
 
       apiRequest(`/messages?${params}`)
         .then((data) => {
-          if (!ignore) setMessages(data);
+          if (ignore) return;
+          setMessages(data.items);
+          setPages(data.pages);
+          setTotal(data.total);
         })
         .catch((err) => {
           if (!ignore) setError(err.message);
@@ -68,7 +78,28 @@ function AdminMessages() {
       ignore = true;
       clearTimeout(timer);
     };
-  }, [tab, search]);
+  }, [tab, search, page, reload]);
+
+  // A new tab or a new search starts again from page 1
+  function changeTab(value) {
+    setTab(value);
+    setPage(1);
+  }
+
+  function changeSearch(value) {
+    setSearch(value);
+    setPage(1);
+  }
+
+  // When a message leaves this page, load the page again so it stays full.
+  // If it was the last one on the page, go back one page.
+  function afterRemove() {
+    if (messages.length === 1 && page > 1) {
+      setPage(page - 1);
+    } else {
+      setReload((r) => r + 1);
+    }
+  }
 
   async function updateMessage(message, changes) {
     setError("");
@@ -78,7 +109,7 @@ function AdminMessages() {
       if (fitsTab(updated, tab)) {
         setMessages(messages.map((m) => (m.id === updated.id ? updated : m)));
       } else {
-        setMessages(messages.filter((m) => m.id !== updated.id));
+        afterRemove();
       }
     } catch (err) {
       setError(err.message);
@@ -91,17 +122,20 @@ function AdminMessages() {
 
     try {
       await apiRequest(`/messages/${message.id}`, { method: "DELETE" });
-      setMessages(messages.filter((m) => m.id !== message.id));
+      afterRemove();
     } catch (err) {
       setError(err.message);
     }
   }
 
+  const first = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const last = Math.min(page * PAGE_SIZE, total);
+
   return (
     <section>
       <h1>Messages</h1>
 
-      <div className="messages-toolbar">
+            <div className="users-header">
         <div className="messages-tabs">
           {TABS.map((item) => (
             <button
@@ -109,23 +143,31 @@ function AdminMessages() {
               type="button"
               className={tab === item.value ? "messages-tab active" : "messages-tab"}
               aria-pressed={tab === item.value}
-              onClick={() => setTab(item.value)}
+              onClick={() => changeTab(item.value)}
             >
               {item.label}
             </button>
           ))}
         </div>
 
-        <input
-          type="search"
-          className="messages-search"
-          placeholder="Search name, email or message..."
-          aria-label="Search messages"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          maxLength={100}
-        />
+        <label className="users-search">
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Search name, email or message..."
+            aria-label="Search messages"
+            value={search}
+            onChange={(event) => changeSearch(event.target.value)}
+            maxLength={100}
+          />
+        </label>
       </div>
+
+      {total > 0 && (
+        <p className="messages-count" aria-live="polite">
+          Showing {first}–{last} of {total}
+        </p>
+      )}
 
       {loading && <p>Loading...</p>}
       {error && <p className="admin-error">{error}</p>}
@@ -158,6 +200,8 @@ function AdminMessages() {
           </li>
         ))}
       </ul>
+
+      <Pagination page={page} pages={pages} onChange={setPage} />
     </section>
   );
 }

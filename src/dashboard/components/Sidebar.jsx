@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import {
   FileText,
+  Image as ImageIcon,
   KeyRound,
   LayoutDashboard,
   LogOut,
@@ -21,6 +22,7 @@ const adminLinks = [
   { to: "/dashboard/services", label: "Services", icon: Sparkles },
   { to: "/dashboard/content", label: "Website content", icon: FileText },
   { to: "/dashboard/messages", label: "Messages", icon: Mail },
+  { to: "/dashboard/images", label: "Images", icon: ImageIcon },
   { to: "/dashboard/users", label: "Users", icon: Users },
 ];
 
